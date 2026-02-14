@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Amomoli</title>
+    <style>
+        :root {
+            --primary-color: #ff758c;
+            --secondary-color: #ff7eb3;
+            --bg-dark: #050505;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-dark);
+            font-family: 'Arial', sans-serif;
+        }
+
+        #canvas-container {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            background: radial-gradient(circle, #1a0a1a 0%, #050505 100%);
+        }
+
+        /* Títulos principales */
+        .ui-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            text-align: center;
+            pointer-events: none;
+            width: 100%;
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            color: white;
+            margin: 0;
+            text-shadow: 0 0 20px var(--primary-color), 0 0 40px var(--secondary-color);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .sub-title {
+            font-size: 1.5rem;
+            color: #ffd1d1;
+            margin-top: 10px;
+            letter-spacing: 3px;
+            opacity: 0.9;
+        }
+
+        /* Burbujas de mensajes */
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 15px;
+            font-size: 0.9rem;
+            box-shadow: 0 0 15px rgba(255, 117, 140, 0.4);
+            animation: float 15s linear infinite;
+            z-index: 5;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) translateX(0); }
+            100% { transform: translateY(-20vh) translateX(50px); }
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-style: italic;
+            opacity: 0.7;
+            font-size: 1rem;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ui-overlay">
+        <h1 class="main-title">Te Amo Amomoli</h1>
+        <div class="sub-title">Eres mi universo entero</div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <div class="footer">Para: Isabel - De: Isabel</div>
+
+    <script>
+        const phrases = [
+            "Eres perfecta", "Mi felicidad", "Te adoro", 
+            "Mi niña bella", "Eres mi todo", "Mi sol", 
+            "Siempre juntas", "Te amo infinito", "Mi pedacito de cielo"
+        ];
+
+        function createBubble() {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = Math.random() *
+
+
